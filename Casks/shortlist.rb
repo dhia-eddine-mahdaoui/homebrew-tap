@@ -12,8 +12,6 @@ cask "shortlist" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :big_sur"
-
   app "Shortlist.app"
 
   # The app is not notarized yet; without this macOS reports it as "damaged".
