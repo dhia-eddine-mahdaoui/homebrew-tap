@@ -1,0 +1,23 @@
+# Installs every cask on a clean Mac and checks the app is there.
+name: Test
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  install:
+    runs-on: macos-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { cask: devicedeck, app: DeviceDeck }
+          - { cask: shortlist, app: Shortlist }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install from this checkout
+        run: |
+          T="$(brew --repository)/Library/Taps/dhia-eddine-mahdaoui/homebrew-tap"
+          mkdir -p "$(dirname "$T")" && cp -R "$PWD" "$T"
+          brew install --cask dhia-eddine-mahdaoui/tap/${{ matrix.cask }}
+          test -d "/Applications/${{ matrix.app }}.app"
+          brew uninstall --cask ${{ matrix.cask }}
